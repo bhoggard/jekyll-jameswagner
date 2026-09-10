@@ -26,12 +26,22 @@ h6 {
   font-family: $sans-font;
 }
 
-/* Old site's body text color and size. Chirpy sizes everything else (headings,
+/* Old site's body text size. Chirpy sizes everything else (headings,
    .content, etc.) in rem off the :root font-size (16px, untouched here), so
    this only affects the base/inherited size rather than cascading through the
-   theme's rem-based spacing and type scale. */
+   theme's rem-based spacing and type scale.
+
+   Deliberately no `color` here. The old Movable Type site was light-only, so
+   its #333333 body text was a complete spec; Chirpy has two themes and drives
+   text color from --text-color (#34343c light, rgb(175 176 177) dark) via its
+   own `body` rule. A literal here has equal specificity and lands later in the
+   cascade, so it won in *both* modes -- dark mode rendered #333 text on the
+   #1b1b1e background, a contrast ratio of 1.36:1. Inherit the variable
+   instead. Post bodies depend on this: the theme sets no color on `.content`,
+   so it inherits from `body`. (The homepage was unaffected because
+   .full-post-preview .content below sets `color: var(--text-color)`
+   explicitly.) */
 body {
-  color: #333333;
   font-size: 13px;
 }
 

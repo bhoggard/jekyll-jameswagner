@@ -62,7 +62,7 @@ layout: default
             <i class="far fa-folder-open fa-fw me-1 ms-2"></i>
             <span class="categories">
               {% for category in post.categories %}
-                {{ category }}
+                <a href="{{ site.baseurl }}/categories/{{ category | slugify | url_encode }}/">{{ category }}</a>
                 {%- unless forloop.last -%},{%- endunless -%}
               {% endfor %}
             </span>

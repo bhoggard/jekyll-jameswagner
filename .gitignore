@@ -1,7 +1,10 @@
 # Bundler cache
 .bundle
 vendor
-Gemfile.lock
+
+# NOTE: Gemfile.lock is intentionally COMMITTED. Cloudflare Pages builds the
+# site itself, so without it every deploy picks up whatever gem versions are
+# newest that day -- which broke the build in December 2026.
 
 # Jekyll cache
 .jekyll-cache
